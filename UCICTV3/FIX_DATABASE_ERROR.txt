@@ -1,0 +1,76 @@
+═══════════════════════════════════════════════════════════════
+  FIX: Database Table Not Found Error
+═══════════════════════════════════════════════════════════════
+
+ERROR:
+SQLSTATE[42S02]: Base table or view not found: 1146 
+Table 'registration_v2.registration' doesn't exist
+
+═══════════════════════════════════════════════════════════════
+  CAUSE:
+═══════════════════════════════════════════════════════════════
+
+The error shows the database name is 'registration_v2' (lowercase),
+but the code was using 'Registration_V2' (mixed case).
+
+On Linux/Unix systems, MySQL is case-sensitive for database names.
+The actual database created might be lowercase, but code was looking
+for mixed case.
+
+═══════════════════════════════════════════════════════════════
+  SOLUTION:
+═══════════════════════════════════════════════════════════════
+
+✅ FIXED: Changed all database names to lowercase 'registration_v2'
+
+Files Updated:
+1. config.php - Changed dbname to 'registration_v2'
+2. Registration.sql - Changed CREATE DATABASE and USE to 'registration_v2'
+
+═══════════════════════════════════════════════════════════════
+  WHAT TO DO NOW:
+═══════════════════════════════════════════════════════════════
+
+OPTION 1: If database doesn't exist yet
+───────────────────────────────────────
+1. Import Registration.sql
+2. Database will be created as 'registration_v2'
+3. Code will now connect correctly
+
+OPTION 2: If database already exists with different name
+──────────────────────────────────────────────────────────
+1. Check your phpMyAdmin - what is the actual database name?
+2. If it's 'Registration_V2' (mixed case):
+   - Change config.php back to 'Registration_V2'
+   - OR rename database to 'registration_v2' in phpMyAdmin
+
+3. If it's 'registration_v2' (lowercase):
+   - Use the updated files (already fixed)
+   - Make sure tables exist (import Registration.sql)
+
+OPTION 3: Check if tables exist
+────────────────────────────────
+1. Go to phpMyAdmin
+2. Select 'registration_v2' database
+3. Check if 'registration' table exists
+4. Check if 'admins' table exists
+5. If tables don't exist, import Registration.sql
+
+═══════════════════════════════════════════════════════════════
+  VERIFICATION:
+═══════════════════════════════════════════════════════════════
+
+To verify everything is correct:
+
+1. Open phpMyAdmin
+2. Check database name (should be 'registration_v2')
+3. Check tables:
+   ✅ registration table exists
+   ✅ admins table exists
+4. Check config.php:
+   ✅ $dbname = 'registration_v2';
+
+If all match, the error should be fixed!
+
+═══════════════════════════════════════════════════════════════
+

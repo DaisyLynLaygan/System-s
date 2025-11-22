@@ -1,0 +1,141 @@
+═══════════════════════════════════════════════════════════════
+  UCICTV2 - APPROVAL SYSTEM IMPLEMENTATION
+═══════════════════════════════════════════════════════════════
+
+✅ COMPLETED CHANGES:
+═══════════════════════════════════════════════════════════════
+
+1. REMOVED "Amount Paid" FROM REGISTRATION
+   ✅ Removed from register.php (student registration)
+   ✅ Removed from registration.php (admin add/edit form)
+   ✅ Amount paid is now handled in student dashboard
+
+2. ADDED "Pay/Join ICT Congress" IN STUDENT DASHBOARD
+   ✅ New button in student_dashboard.php
+   ✅ Links to join_request.php
+   ✅ Students can submit payment/join request
+
+3. CREATED JOIN REQUEST PAGE (join_request.php)
+   ✅ Students enter amount to pay
+   ✅ Submit payment/join request
+   ✅ Status shows: Pending, Approved, or Rejected
+   ✅ Shows current approval status
+
+4. ADMIN APPROVAL SYSTEM
+   ✅ Admin can approve/reject students
+   ✅ Approval status column in admin table
+   ✅ Approve/Reject buttons in registration.php
+   ✅ Full CRUD operations maintained
+
+5. DATABASE UPDATES
+   ✅ Removed amountPaid from required fields
+   ✅ Added approvalStatus field (Pending/Approved/Rejected)
+   ✅ Added paymentDate field
+   ✅ amountPaid is now optional (set when student pays)
+
+═══════════════════════════════════════════════════════════════
+  HOW IT WORKS:
+═══════════════════════════════════════════════════════════════
+
+STUDENT FLOW:
+─────────────
+1. Student registers (register.php)
+   → No amount paid required
+   → Status: Pending
+
+2. Student logs in (login.php)
+   → Goes to student_dashboard.php
+
+3. Student clicks "Pay/Join ICT Congress"
+   → Goes to join_request.php
+   → Enters amount to pay
+   → Submits request
+   → Status: Pending (waiting for admin)
+
+4. Admin approves/rejects (registration.php)
+   → Admin sees all students
+   → Clicks "Approve" or "Reject"
+   → Status changes to Approved/Rejected
+
+5. Student sees updated status
+   → If Approved: Can join ICT Congress
+   → If Rejected: Can submit new request
+
+ADMIN FLOW:
+───────────
+1. Admin logs in (admin_login.php)
+   → Goes to admin_dashboard.php
+
+2. Admin clicks "Manage Registrations"
+   → Goes to registration.php
+
+3. Admin sees all students with:
+   - ID, Name, Campus
+   - Amount Paid (if submitted)
+   - Approval Status (Pending/Approved/Rejected)
+   - Actions: Edit, Approve, Reject, Delete
+
+4. Admin can:
+   ✅ Add new student (CRUD)
+   ✅ Edit student (CRUD)
+   ✅ Delete student (CRUD)
+   ✅ Approve student (sets status to Approved)
+   ✅ Reject student (sets status to Rejected)
+
+═══════════════════════════════════════════════════════════════
+  DATABASE STRUCTURE:
+═══════════════════════════════════════════════════════════════
+
+registration table:
+───────────────────
+- idNum (PRIMARY KEY)
+- campus
+- studFName
+- studLName
+- attended (Yes/No)
+- password
+- approvalStatus (Pending/Approved/Rejected) ← NEW
+- amountPaid (NULL until student pays) ← OPTIONAL NOW
+- paymentDate (NULL until student pays) ← NEW
+
+═══════════════════════════════════════════════════════════════
+  FILES CREATED/MODIFIED:
+═══════════════════════════════════════════════════════════════
+
+NEW FILES:
+✅ join_request.php - Student payment/join request page
+
+MODIFIED FILES:
+✅ Registration.sql - Updated table structure
+✅ register.php - Removed amountPaid field
+✅ student_dashboard.php - Added "Pay/Join" button, approval status
+✅ registration.php - Added approval/reject, removed amountPaid from form
+✅ config.php - Already set to Registration_V2
+
+═══════════════════════════════════════════════════════════════
+  APPROVAL STATUS COLORS:
+═══════════════════════════════════════════════════════════════
+
+✅ Pending - Orange
+✅ Approved - Green
+✅ Rejected - Red
+
+═══════════════════════════════════════════════════════════════
+  ADMIN ACTIONS:
+═══════════════════════════════════════════════════════════════
+
+✅ Edit - Update student info (CRUD)
+✅ Approve - Set status to Approved
+✅ Reject - Set status to Rejected
+✅ Delete - Remove student (CRUD)
+
+═══════════════════════════════════════════════════════════════
+
+✅ All changes completed successfully!
+✅ Amount paid removed from registration
+✅ Pay/Join button added to student dashboard
+✅ Admin approval system working
+✅ Full CRUD operations maintained
+
+═══════════════════════════════════════════════════════════════
+

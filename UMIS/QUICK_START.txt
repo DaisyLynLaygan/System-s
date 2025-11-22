@@ -1,0 +1,66 @@
+╔══════════════════════════════════════════════════════════════╗
+║   UC MAIN INTRAMURALS SYSTEM - QUICK START GUIDE            ║
+╚══════════════════════════════════════════════════════════════╝
+
+📍 YOUR PROJECT LOCATION:
+   /Applications/XAMPP/xamppfiles/htdocs/UMIS/
+
+🌐 TO OPEN IN BROWSER:
+   http://localhost/UMIS/
+
+═══════════════════════════════════════════════════════════════
+
+🚀 STEP-BY-STEP SETUP (5 MINUTES):
+
+1️⃣  START XAMPP
+    ✓ Open XAMPP Control Panel
+    ✓ Click "Start" for Apache
+    ✓ Click "Start" for MySQL
+    ✓ Both should be GREEN (Running)
+
+2️⃣  CREATE DATABASE
+    ✓ Open browser → http://localhost/phpmyadmin
+    ✓ Click "New" → Name: uc_intramurals → "Create"
+    ✓ Click "Import" tab
+    ✓ Choose file: database.sql
+    ✓ Click "Go"
+
+3️⃣  CREATE ADMIN ACCOUNT
+    ✓ Go to: http://localhost/UMIS/setup_admin.php
+    ✓ Username: admin001
+    ✓ Password: admin123
+    ✓ ⚠️ DELETE setup_admin.php after use!
+
+4️⃣  LOGIN
+    ✓ Go to: http://localhost/UMIS/
+    ✓ Login with: admin001 / admin123
+    ✓ You're in! 🎉
+
+═══════════════════════════════════════════════════════════════
+
+📋 QUICK REFERENCE:
+
+Login Page:        http://localhost/UMIS/login.php
+Register:          http://localhost/UMIS/register.php
+Main Menu:         http://localhost/UMIS/
+Check PHP:         http://localhost/UMIS/check_php_version.php
+phpMyAdmin:        http://localhost/phpmyadmin
+
+═══════════════════════════════════════════════════════════════
+
+✅ CODE FEATURES:
+
+✓ Beginner-friendly (lots of comments)
+✓ All paths are relative (works anywhere)
+✓ Secure password hashing
+✓ Role-based access control
+✓ Clean, modern UI
+✓ Responsive design
+
+═══════════════════════════════════════════════════════════════
+
+📖 FOR MORE DETAILS:
+   Read HOW_TO_RUN.md or README.md
+
+═══════════════════════════════════════════════════════════════
+

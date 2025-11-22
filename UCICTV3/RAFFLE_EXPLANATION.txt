@@ -1,0 +1,92 @@
+═══════════════════════════════════════════════════════════════
+  HOW RAFFLE.PHP WORKS - EXPLANATION
+═══════════════════════════════════════════════════════════════
+
+The raffle system randomly selects a winner from registered students
+who attended the event, filtered by campus.
+
+═══════════════════════════════════════════════════════════════
+  STEP-BY-STEP PROCESS:
+═══════════════════════════════════════════════════════════════
+
+STEP 1: User Selects Campuses
+──────────────────────────────
+- User checks which campuses to include:
+  ☑ Main
+  ☑ Banilad
+  ☑ LM
+  ☑ Pardo
+
+STEP 2: User Clicks "Reveal the Lucky Winner!"
+──────────────────────────────────────────────
+- Form submits with selected campuses
+
+STEP 3: System Filters Eligible Students
+────────────────────────────────────────
+- Queries database: 
+  SELECT * FROM registration 
+  WHERE campus IN (selected campuses) 
+  AND attended = 'Yes'
+
+- Only students who:
+  ✅ Are from selected campuses
+  ✅ Have attended = 'Yes'
+  Are eligible to win
+
+STEP 4: Random Selection
+────────────────────────
+- If eligible students found:
+  → Uses array_rand() to randomly pick one
+  → Stores winner in $winner variable
+
+- If no eligible students:
+  → Shows error message
+
+STEP 5: Display Winner
+──────────────────────
+- Shows winner's information:
+  - ID Number
+  - Name (Last Name, First Name)
+  - Campus
+
+═══════════════════════════════════════════════════════════════
+  DATABASE REQUIREMENTS:
+═══════════════════════════════════════════════════════════════
+
+Table: registration
+Fields needed:
+- idNum (Student ID)
+- campus (Main, Banilad, LM, Pardo)
+- studFName (First Name)
+- studLName (Last Name)
+- attended (Must be 'Yes' to be eligible)
+
+═══════════════════════════════════════════════════════════════
+  IMPORTANT NOTES:
+═══════════════════════════════════════════════════════════════
+
+1. Only students with attended = 'Yes' can win
+2. User must select at least one campus
+3. Winner is randomly selected from eligible pool
+4. Each draw is independent (can draw multiple times)
+
+═══════════════════════════════════════════════════════════════
+  EXAMPLE SCENARIO:
+═══════════════════════════════════════════════════════════════
+
+Database has:
+- Student A: Main campus, attended = 'Yes'
+- Student B: Banilad campus, attended = 'Yes'
+- Student C: Main campus, attended = 'No'
+- Student D: LM campus, attended = 'Yes'
+
+User selects: Main and Banilad
+
+Eligible students: Student A, Student B
+(Student C excluded - didn't attend)
+(Student D excluded - not selected campus)
+
+Random winner: Either Student A or Student B
+
+═══════════════════════════════════════════════════════════════
+

@@ -1,0 +1,120 @@
+================================================================================
+PHILIPPINE NATIONAL ELECTION SYSTEM - QUICK SETUP GUIDE
+================================================================================
+
+STEP 1: IMPORT DATABASE
+-----------------------
+1. Open XAMPP Control Panel
+2. Start Apache and MySQL services
+3. Open phpMyAdmin: http://localhost/phpmyadmin
+4. Click on "Import" tab
+5. Choose file: Election.sql
+6. Click "Go" to import
+
+OR manually:
+- Click "New" to create database
+- Database name: election_db
+- Click "Import" tab
+- Choose Election.sql file
+- Click "Go"
+
+
+STEP 2: CHECK COMPATIBILITY
+---------------------------
+1. Open browser: http://localhost/PNES/check_compatibility.php
+2. Verify all checks show "PASS" or "CHECK"
+3. If database connection fails, make sure MySQL is running
+
+
+STEP 3: CREATE ADMIN ACCOUNT
+-----------------------------
+1. Open: http://localhost/PNES/create_admin.php
+2. Fill in the form:
+   - Username: (choose your admin username)
+   - Password: (choose your admin password)
+   - Admin Name: (optional)
+3. Click "Create Admin Account"
+4. Remember your credentials!
+5. (Optional) Delete create_admin.php after use for security
+
+
+STEP 4: ACCESS THE SYSTEM
+--------------------------
+1. Open: http://localhost/PNES/
+2. Login as Admin:
+   - Use the username and password you created in Step 3
+
+3. Login as Voter (for testing):
+   - Username: V001
+   - Password: pass123
+
+
+STEP 5: TEST THE SYSTEM
+------------------------
+1. As Admin:
+   - Create positions (e.g., President, Vice President, Senator)
+   - Add candidates for each position
+   - Add voters
+
+2. As Voter:
+   - Login with voter credentials
+   - Cast votes for candidates
+   - Submit vote
+
+3. As Admin:
+   - View Election Results
+   - View Election Winners
+
+
+TROUBLESHOOTING
+---------------
+Problem: "Connection failed" error
+Solution: 
+- Make sure MySQL is running in XAMPP
+- Check database name is "election_db"
+- Verify database was imported correctly
+
+Problem: PHP version error
+Solution:
+- System requires PHP 5.6 or higher
+- Update XAMPP to latest version
+
+Problem: Page shows blank
+Solution:
+- Check PHP error logs in XAMPP
+- Make sure all files are in correct folder
+- Check file permissions
+
+
+FILE STRUCTURE
+--------------
+PNES/
+├── config.php              - Database configuration
+├── index.php               - Login page
+├── create_admin.php        - Create admin account (run once)
+├── admin_dashboard.php     - Admin menu
+├── positions.php           - Manage positions
+├── candidates.php          - Manage candidates
+├── voters.php              - Manage voters
+├── voting.php              - Voting interface
+├── results.php             - View results
+├── winners.php             - View winners
+├── logout.php              - Logout script
+├── check_compatibility.php - System check
+├── Election.sql            - Database file
+└── README.md               - Documentation
+
+
+IMPORTANT NOTES
+---------------
+- Create admin account using create_admin.php first!
+- Default voter: V001 / pass123
+- All passwords are stored in plain text (for simplicity)
+- System works with PHP 5.6+ and MySQL 5.0+
+- Make sure to import Election.sql first!
+- Delete create_admin.php after creating admin (recommended for security)
+
+
+GOOD LUCK WITH YOUR SKILLS TEST! 🎓
+================================================================================
+

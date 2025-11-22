@@ -1,0 +1,95 @@
+═══════════════════════════════════════════════════════════════
+  CHANGES MADE TO UCICT FOLDER
+═══════════════════════════════════════════════════════════════
+
+1. registration.php - Added Search Function
+2. raffle.php - Added Multiple Winners Option
+
+═══════════════════════════════════════════════════════════════
+  1. REGISTRATION.PHP - SEARCH FUNCTION ADDED
+═══════════════════════════════════════════════════════════════
+
+WHAT WAS ADDED:
+✅ Search box above the table
+✅ Search by ID Number
+✅ Search by First Name
+✅ Search by Last Name
+✅ Search by Campus
+✅ Clear button to reset search
+✅ Shows "(Search Results)" when searching
+
+HOW IT WORKS:
+1. User types in search box (e.g., "Main" or "John")
+2. System searches in:
+   - ID Number
+   - First Name
+   - Last Name
+   - Campus
+3. Shows matching results
+4. Click "Clear" to show all students again
+
+SEARCH FEATURES:
+- Case-insensitive search
+- Partial matching (e.g., "John" finds "Johnny")
+- Searches all relevant fields at once
+- Maintains search term in input box
+
+═══════════════════════════════════════════════════════════════
+  2. RAFFLE.PHP - MULTIPLE WINNERS OPTION ADDED
+═══════════════════════════════════════════════════════════════
+
+WHAT WAS ADDED:
+✅ Dropdown to select number of winners (1-10)
+✅ Can select 1, 2, 3, 4, 5... up to 10 winners
+✅ Shows all winners in a list
+✅ Each winner displayed separately
+✅ Button text changes based on number (Winner/Winners)
+✅ Validation: Checks if enough eligible students exist
+
+HOW IT WORKS:
+1. User selects campuses (checkboxes)
+2. User selects number of winners (dropdown: 1-10)
+3. Clicks "Reveal the Lucky Winners!"
+4. System:
+   - Gets eligible students (attended = 'Yes')
+   - Checks if enough students for requested winners
+   - Randomly selects unique winners (no duplicates)
+   - Displays all winners
+
+VALIDATION:
+- Must select at least 1 campus
+- Must select at least 1 winner
+- Must have enough eligible students
+- Shows error if not enough students
+
+DISPLAY:
+- Each winner shown in separate box
+- Numbered: Winner #1, Winner #2, etc.
+- Shows ID, Name, Campus for each
+
+═══════════════════════════════════════════════════════════════
+  EXAMPLE USAGE:
+═══════════════════════════════════════════════════════════════
+
+REGISTRATION.PHP:
+- Type "Main" → Shows all Main campus students
+- Type "John" → Shows all students with "John" in name
+- Type "123" → Shows student with ID containing "123"
+
+RAFFLE.PHP:
+- Select: Main + Banilad campuses
+- Select: 3 Winners
+- Click button
+- Result: Shows 3 randomly selected winners from Main/Banilad
+
+═══════════════════════════════════════════════════════════════
+  FILES MODIFIED:
+═══════════════════════════════════════════════════════════════
+
+✅ registration.php - Added search functionality
+✅ raffle.php - Added multiple winners option
+
+═══════════════════════════════════════════════════════════════
+
+Both features are now complete and working!
+

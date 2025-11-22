@@ -1,0 +1,151 @@
+═══════════════════════════════════════════════════════════════
+  UCICTV2 - ADMIN SYSTEM ADDED ✅
+═══════════════════════════════════════════════════════════════
+
+Yes! Admin functionality is now included in UCICTV2.
+
+═══════════════════════════════════════════════════════════════
+  WHAT WAS ADDED:
+═══════════════════════════════════════════════════════════════
+
+1. ADMIN DATABASE TABLE
+   ✅ Added 'admins' table to Registration.sql
+   ✅ Stores: adminID, adminUsername, adminPassword, adminName, createdAt
+
+2. ADMIN LOGIN (admin_login.php)
+   ✅ Admin login page
+   ✅ Username and password authentication
+   ✅ Session management
+   ✅ Redirects to admin dashboard after login
+
+3. CREATE ADMIN ACCOUNT (create_admin.php)
+   ✅ One-time script to create admin accounts
+   ✅ Creates admins table if it doesn't exist
+   ✅ Prevents duplicate usernames
+   ✅ Shows existing admin accounts
+   ⚠️ Security: Delete this file after creating admin
+
+4. ADMIN DASHBOARD (admin_dashboard.php)
+   ✅ Main page after admin login
+   ✅ Shows admin name
+   ✅ Access to all admin functions:
+     - Manage Registrations
+     - Attendance
+     - Raffle
+     - Reports
+
+5. ADMIN LOGOUT (admin_logout.php)
+   ✅ Destroys admin session
+   ✅ Redirects to admin login
+
+6. PROTECTED ADMIN PAGES
+   ✅ registration.php - Now requires admin login
+   ✅ attendance.php - Now requires admin login
+   ✅ raffle.php - Now requires admin login
+   ✅ Reports pages - Can be protected if needed
+
+7. UPDATED INDEX PAGE
+   ✅ Added "Admin Login" button
+   ✅ Added "Create Admin Account" button
+   ✅ Clear separation between Student and Admin access
+
+═══════════════════════════════════════════════════════════════
+  HOW IT WORKS:
+═══════════════════════════════════════════════════════════════
+
+SETUP FLOW:
+1. Run Registration.sql (includes admins table)
+2. Go to create_admin.php
+3. Create admin account (username, password, name)
+4. Delete create_admin.php for security
+5. Login at admin_login.php
+
+ADMIN LOGIN FLOW:
+1. Admin visits admin_login.php
+2. Enters username and password
+3. System verifies credentials
+4. If valid, creates session
+5. Redirects to admin_dashboard.php
+
+ADMIN ACCESS:
+- After login, admin can access:
+  ✅ Registration Management (CRUD operations)
+  ✅ Attendance Management
+  ✅ Raffle System
+  ✅ Reports (By Campus, Summary)
+
+PROTECTION:
+- All admin pages check for admin session
+- If not logged in, redirects to admin_login.php
+- Students cannot access admin pages
+
+═══════════════════════════════════════════════════════════════
+  FILES CREATED:
+═══════════════════════════════════════════════════════════════
+
+✅ admin_login.php - Admin login page
+✅ create_admin.php - Create admin account script
+✅ admin_dashboard.php - Admin dashboard
+✅ admin_logout.php - Admin logout
+✅ ADMIN_SYSTEM_ADDED.txt - This documentation
+
+═══════════════════════════════════════════════════════════════
+  FILES MODIFIED:
+═══════════════════════════════════════════════════════════════
+
+✅ Registration.sql - Added admins table
+✅ registration.php - Added admin authentication check
+✅ attendance.php - Added admin authentication check
+✅ raffle.php - Added admin authentication check
+✅ index.php - Added admin login/create admin buttons
+
+═══════════════════════════════════════════════════════════════
+  QUICK START:
+═══════════════════════════════════════════════════════════════
+
+STEP 1: Create Admin Account
+────────────────────────────
+1. Go to: create_admin.php
+2. Enter:
+   - Username: admin
+   - Password: admin123
+   - Name: Admin User
+3. Click "Create Admin Account"
+4. ⚠️ DELETE create_admin.php after use!
+
+STEP 2: Login as Admin
+──────────────────────
+1. Go to: admin_login.php
+2. Enter username and password
+3. You'll be redirected to admin_dashboard.php
+4. Now you can access all admin functions
+
+═══════════════════════════════════════════════════════════════
+  SYSTEM STRUCTURE:
+═══════════════════════════════════════════════════════════════
+
+STUDENT ACCESS:
+- register.php - Student self-registration
+- login.php - Student login
+- student_dashboard.php - Student dashboard
+- logout.php - Student logout
+
+ADMIN ACCESS:
+- admin_login.php - Admin login
+- create_admin.php - Create admin (one-time)
+- admin_dashboard.php - Admin dashboard
+- admin_logout.php - Admin logout
+- registration.php - Manage registrations (PROTECTED)
+- attendance.php - Manage attendance (PROTECTED)
+- raffle.php - Raffle system (PROTECTED)
+- report_by_campus.php - Reports (PROTECTED)
+- report_summary.php - Reports (PROTECTED)
+
+═══════════════════════════════════════════════════════════════
+
+✅ Admin system is now complete and working!
+✅ All admin pages are protected with authentication
+✅ Students and Admins have separate access
+
+═══════════════════════════════════════════════════════════════
+
